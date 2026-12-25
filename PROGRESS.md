@@ -356,11 +356,13 @@ marks, straight from `results/`. The page is a free static Space, `tellertune-ex
 - A README is only right if its commands work in a clean folder, so test it there.
 - The clearest result of this project is a warning: better scores hid a less safe model.
 
-**Next:** hide the email in the commits, then push to a private GitHub repository. The code has no licence yet.
+**Email hidden (2026-12-25):** all commits now use GitHub's private address, and new commits in this folder do too.
+Files, dates and messages did not change. A copy of the old history is in `.git/before-email-change.bundle`, which is never pushed.
+
+**Next:** push to a private GitHub repository. The code has no licence yet.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
   close other apps before the long training run in Phase 4.
 - Free Gradio hosting (ZeroGPU) opens for this account on 2027-01-24. The email must also be verified: not confirmed yet.
-- Commits carry the email in the git settings. Decide before the first push (Phase 7)
-  whether to use GitHub's private email instead.
+- Choose a licence for the code before publishing.
