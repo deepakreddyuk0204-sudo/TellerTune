@@ -373,7 +373,7 @@ login the page answers "404".
 
 **Left to do:**
 1. Finish the model upload to Hugging Face and check it.
-2. Choose a licence for the code.
+2. ~~Choose a licence for the code.~~ Done: Apache-2.0 (2026-12-25), the same as the Granite model. Add `LICENSE` to the model page too.
 3. When the owner says "publish": make the GitHub repository, the page of saved answers and the model public.
 4. From 2027-01-24: put the live demo online, test it, and add its link to the README.
 
@@ -381,4 +381,3 @@ login the page answers "404".
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
   close other apps before the long training run in Phase 4.
 - Free Gradio hosting (ZeroGPU) opens for this account on 2027-01-24. The email must also be verified: not confirmed yet.
-- Choose a licence for the code before publishing.

@@ -142,3 +142,8 @@ The dataset, the models and the answers to dataset questions are not in this rep
 - **Help:** I am a beginner in Python and built this with Claude Code, an AI coding assistant. It wrote the code, the test
   questions and the safety examples, and it marked the answers. I set the goal and the rules, approved each phase and took the
   blind test.
+
+## Licence
+
+Copyright 2026 deepakreddyuk0204-sudo. The code in this repository is under the [Apache License 2.0](LICENSE).
+The Granite model and the Bitext dataset belong to their owners and keep their own licences, listed above.

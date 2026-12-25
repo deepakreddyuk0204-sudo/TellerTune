@@ -33,6 +33,7 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
   (`adapters/tellertune-repair`) did not win. Choose copies with `safety/dev_questions.json`, never with the exam.
 - The demo uses `models/tellertune-merged` (the safety-trained add-on merged into the full-size model).
   Online, the Space reads the model name from its `MODEL_ID` setting. Keep Gradio's `run_history` off.
+- The code is under Apache-2.0 (`LICENSE`), the same licence as the Granite model.
 - `results/*_test.jsonl` contains Bitext questions, so it stays out of git.
 
 ## Commands
