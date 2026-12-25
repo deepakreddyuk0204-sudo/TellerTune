@@ -35,6 +35,8 @@ Run these from the project folder.
 - Create the environment: `uv venv --python 3.12 .venv`
 - Install packages: `uv pip install --python .venv/bin/python -r requirements.txt`
 - Check the setup: `.venv/bin/python scripts/01_check_setup.py`
+- Build the data: `.venv/bin/python scripts/02_prepare_data.py`
+- Check the data: `.venv/bin/python scripts/03_check_data.py`
 
 ## Phases
 1. Setup  2. Data  3. Baseline  4. Training  5. Evaluation  6. Deploy  7. Portfolio
