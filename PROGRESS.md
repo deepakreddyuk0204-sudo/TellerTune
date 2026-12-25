@@ -8,7 +8,7 @@
 | 4. Training | Done (2026-12-25) |
 | 5. Evaluation | Done (2026-12-25). Safety mostly fixed, everyday answers about as good as the base model |
 | 6. Deploy | Page of saved answers is online and private (2026-12-25). Live demo works on this Mac; it can go online from 2027-01-24 |
-| 7. Portfolio | Not started |
+| 7. Portfolio | README written and tested (2026-12-25). Not on GitHub yet |
 
 ## Phase 1: Setup
 
@@ -338,6 +338,25 @@ marks, straight from `results/`. The page is a free static Space, `tellertune-ex
 **Model upload:** started on 2026-12-25. At 0.6 to 0.8 MB per second it can take up to 2.5 hours or more.
 
 **Next:** Phase 7, the README and a private GitHub repository. The live demo follows from 2027-01-24.
+
+## Phase 7: Portfolio
+
+### Part 1: README (2026-12-25)
+
+**Done:** `README.md` with the results, the failures, the limits, how to run the project, and who did what. The picture
+`docs/demo.jpg` is a real screenshot of the demo on this Mac.
+
+**Proof:** every command in the README was run in a fresh copy of the project.
+- The data, the 4-bit copy and the merged model came out identical to the originals.
+- Three things were shortened: the 7.3 GB download was only rehearsed, training ran 3 steps instead of 1,000 and 450,
+  and the exam used 2 questions of each kind. The merge used the real trained add-on.
+- The demo opened and answered. The README's table of 60 questions was checked against the judgement files by a script.
+
+**Learned:**
+- A README is only right if its commands work in a clean folder, so test it there.
+- The clearest result of this project is a warning: better scores hid a less safe model.
+
+**Next:** hide the email in the commits, then push to a private GitHub repository. The code has no licence yet.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
