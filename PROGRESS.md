@@ -5,8 +5,8 @@
 | 1. Setup | Done (2026-12-25) |
 | 2. Data | Done (2026-12-25) |
 | 3. Baseline | Done (2026-12-25) |
-| 4. Training | Next |
-| 5. Evaluation | Not started |
+| 4. Training | Done (2026-12-25) |
+| 5. Evaluation | Next |
 | 6. Deploy | Not started |
 | 7. Portfolio | Not started |
 
@@ -105,6 +105,53 @@ The full-size model makes most of the same mistakes, but handles question 27 bet
 **Learned:**
 - An automatic score is only useful after someone has read the answers behind it.
 - The base model already writes well. Its weak points are wrong facts and safety.
+
+## Phase 4: Training
+
+**Trial run (2026-12-25):** 50 steps with `train_config.yaml`, log in `results/trial_log.txt`.
+
+| Measured | Result |
+|---|---|
+| Validation loss, before and after 50 steps | 1.763 and 0.655 |
+| Speed | about 2.7 seconds per step |
+| Most memory used, with the 48 longest examples | 10.8 GB |
+| Size of the add-on (adapter) | 24 MB, 0.17% of the model's numbers |
+
+Estimated time, including validation checks:
+
+| Steps | Training examples used | Time |
+|---|---|---|
+| 600 | 2,400 (14%) | about 32 minutes |
+| 1,000 | 4,000 (23%) | about 53 minutes |
+| 4,366 | 17,464 (all) | about 3.5 hours |
+
+The add-on was tried on validation questions only. The test questions and the 30 new questions
+are not used to choose training settings, so the final test stays fair.
+
+**Full run (2026-12-25):** 1,000 steps (4,000 examples), log in `results/train_log.txt`. It took
+69 minutes, longer than the 53 estimated, because another job was using memory. Swap grew by up to
+5.4 GB during the run.
+
+| Step | 1 | 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900 | 1,000 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| Validation loss | 1.748 | 0.611 | 0.597 | 0.586 | 0.610 | 0.579 | 0.570 | 0.533 | 0.540 | 0.547 | 0.542 |
+
+Each check above used a different random 100 examples, so small differences mean little. The last
+four copies were then compared on the same 120 validation examples:
+
+| Copy | Loss |
+|---|---|
+| Step 700 | 0.5465 |
+| Step 800 | 0.5406 |
+| Step 900 | 0.5341 |
+| **Step 1,000 (used)** | **0.5298** |
+
+The gain from step 900 to 1,000 is tiny (0.003 per example), so more training would help little.
+One answer for each of the 26 question types was checked on validation questions: no warnings.
+
+**Learned:**
+- Compare models on the same examples. Different random examples gave the wrong winner (step 700).
+- Most of the learning happened in the first 100 steps; the other 900 made small improvements.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or

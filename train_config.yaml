@@ -1,0 +1,32 @@
+# Phase 4: training settings for mlx-lm.
+# The model is a 4-bit copy, so this is QLoRA: the model itself stays frozen and
+# only a small add-on (the "adapter") learns.
+
+model: models/granite-4bit
+data: data                # uses data/train.jsonl and data/valid.jsonl
+adapter_path: adapters/tellertune
+train: true
+seed: 42
+
+# Learn only from the answers, not from the questions or the instructions.
+mask_prompt: true
+
+# The add-on: which part of the model gets it, and how big it is.
+fine_tune_type: lora
+num_layers: 16            # the last 16 of the 40 layers
+lora_parameters:
+  rank: 8                 # size of the add-on
+  dropout: 0.0
+  scale: 20.0             # how strongly the add-on changes the model
+
+# How it learns.
+batch_size: 4             # examples looked at in each step
+iters: 1000               # number of steps (chosen after the trial run)
+learning_rate: 1.0e-5     # size of each learning step
+max_seq_length: 1024      # our longest example is 604 tokens, so nothing is cut
+
+# Reports and saved copies.
+steps_per_report: 10
+steps_per_eval: 100       # check the validation set every 100 steps
+val_batches: 25           # 25 batches of 4 = 100 validation examples
+save_every: 100

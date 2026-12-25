@@ -44,6 +44,7 @@ Run these from the project folder.
 - Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit base-full`
 - Test the scoring rules: `.venv/bin/python scripts/test_score.py`
 - Measure loss: `.venv/bin/mlx_lm.lora --model models/granite-4bit --adapter-path "" --data data --test --mask-prompt --batch-size 4 --test-batches 100`
+- Train: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml` (69 minutes; the result is `adapters/tellertune`)
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
 

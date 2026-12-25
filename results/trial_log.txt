@@ -1,0 +1,22 @@
+Loading configuration file train_config.yaml
+Loading pretrained model
+Loading datasets
+Training
+╭─ mlx_lm.lora ────────────────────────────────────────────────────────────────────────────────────────────────────────╮
+│    model           models/granite-4bit                                                                               │
+│    type            lora · 16 layers · rank 8                                                                         │
+│    dataset         data                                                                                              │
+│    optimizer       adam · lr 1.0e-05                                                                                 │
+│    batch · iters   4 · 50                                                                                            │
+│    max seq         1,024                                                                                             │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+Trainable parameters: 0.170% (6.226M/3659.738M)
+  iter   train_loss     tok/s     tokens
+     1    val 1.763    17.09s
+    10    1.108 ▼      251      7.6k
+    20    0.770 ▼      294     16.3k
+    30    0.727 ▼      307     23.8k
+    40    0.690 ▼      292     31.5k
+    50    val 0.655    16.73s
+    50    0.665 ▼      303     39.4k
+train ██████████████████████████████ 100% ·    50/50
