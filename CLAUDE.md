@@ -28,6 +28,7 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
 - Demo: Gradio on Hugging Face ZeroGPU (free account). It must say it is not banking advice.
 - Evaluation: same test questions for both models, plus about 30 new hand-written questions.
   Always show failures too.
+- `results/*_test.jsonl` contains Bitext questions, so it stays out of git.
 
 ## Commands
 Run these from the project folder.
@@ -37,6 +38,14 @@ Run these from the project folder.
 - Check the setup: `.venv/bin/python scripts/01_check_setup.py`
 - Build the data: `.venv/bin/python scripts/02_prepare_data.py`
 - Check the data: `.venv/bin/python scripts/03_check_data.py`
+- Download the model: `.venv/bin/hf download ibm-granite/granite-4.2-3b --revision 4e9c275e232f10211ec88644d106a1f6a1b60e06 --local-dir models/granite-4.2-3b`
+- Make the 4-bit copy: `.venv/bin/mlx_lm.convert --hf-path models/granite-4.2-3b --mlx-path models/granite-4bit -q --q-bits 4`
+- Ask a model the test questions: `.venv/bin/python scripts/04_ask_model.py --model models/granite-4bit --name base-4bit`
+- Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit base-full`
+- Test the scoring rules: `.venv/bin/python scripts/test_score.py`
+- Measure loss: `.venv/bin/mlx_lm.lora --model models/granite-4bit --adapter-path "" --data data --test --mask-prompt --batch-size 4 --test-batches 100`
+
+Run only one model at a time: two at once can fill the 24 GB of memory.
 
 ## Phases
 1. Setup  2. Data  3. Baseline  4. Training  5. Evaluation  6. Deploy  7. Portfolio

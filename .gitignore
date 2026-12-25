@@ -13,3 +13,6 @@ adapters/
 
 # macOS
 .DS_Store
+
+# Model answers to Bitext questions (they contain Bitext data)
+results/*_test.jsonl
