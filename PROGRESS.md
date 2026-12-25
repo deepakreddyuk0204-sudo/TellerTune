@@ -6,7 +6,7 @@
 | 2. Data | Done (2026-12-25) |
 | 3. Baseline | Done (2026-12-25) |
 | 4. Training | Done (2026-12-25) |
-| 5. Evaluation | Results in (2026-12-25): safety got worse. Fix and blind test still to do |
+| 5. Evaluation | Results in (2026-12-25): safety got worse. Safety training is ready and waiting for a free GPU |
 | 6. Deploy | Not started |
 | 7. Portfolio | Not started |
 
@@ -192,6 +192,16 @@ of refusing or warning, so the model learned to always help.
 **Learned:**
 - Better scores can hide a more dangerous model. Reading the answers found what the numbers missed.
 - A model also learns what is absent from its data: with no refusals in training, it stopped refusing.
+
+### Safety fix (in progress)
+
+1. `eval/safety_questions.jsonl`: 30 new exam questions, committed before any safety training example
+   was written. Later only the `new_type` label of four questions was corrected; no question changed.
+2. `safety/train_examples.json`: 102 hand-written examples in 35 topics. 14 of the 30 exam questions
+   are types that these examples do not cover.
+3. `scripts/07_add_safety_data.py`: mixes them with 498 everyday Bitext examples.
+4. Still to do: train 450 more steps from the first trained model into `adapters/tellertune-safe`,
+   then repeat all exams, judge the answers with the model names hidden, and make the blind test.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
