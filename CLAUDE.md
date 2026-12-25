@@ -58,6 +58,9 @@ Run these from the project folder.
   Then copy `tokenizer_config.json`, `special_tokens_map.json`, `vocab.json` and `merges.txt` from `models/granite-4.2-3b`, and `MODEL_CARD.md` as `README.md`.
 - Demo environment: `uv venv --python 3.12 .venv-demo`, then `uv pip install --python .venv-demo/bin/python -r demo/requirements.txt gradio==6.34.0 spaces==0.53.0`
 - Run the demo on this Mac: `.venv-demo/bin/python demo/app.py`, then open http://127.0.0.1:7860
+- Log in to Hugging Face (the owner approves it in the browser): `.venv/bin/hf auth login`
+- Make the page of saved answers: `.venv/bin/python scripts/09_make_page.py` (edit `page/template.html`, never `page/index.html`)
+- Upload one part, always private: `.venv/bin/python scripts/08_upload.py page` (or `model`, `demo`; `--check` only lists the files)
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
 

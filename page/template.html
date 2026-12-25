@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>TellerTune saved answers</title>
+<meta name="description" content="Real saved answers from a small AI model trained on a Mac to answer banking questions, including its mistakes. Not banking advice.">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#171716,#f3f3f0);--soft:light-dark(#55554f,#b9b9b2);
+--plane:light-dark(#ecece8,#2a2a28);--line:light-dark(#c9c9c3,#4a4a46);
+--fine:light-dark(#171716,#f3f3f0);--partly:light-dark(#a3a39b,#8a8a83);--wrong:light-dark(#d3341f,#ff6a55)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,sans-serif}
+.band{padding:clamp(24px,4vw,56px) max(5vw,16px)}
+.band>*{max-width:1080px;margin-inline:auto}
+.notice{background:#ffe600;color:#171716;padding-block:14px}
+.notice p{margin-block:0}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:600;margin-block:0 16px;max-width:18ch;margin-inline:0;text-wrap:balance}
+h2{font-size:26px;line-height:1.15;font-weight:600;margin-block:0 12px}
+p,li{max-width:68ch}
+a{color:inherit}
+.soft{color:var(--soft)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,5vw,64px);align-items:end}
+.bar{margin-block:0 22px}
+.bar b{display:block;font-weight:600;margin-bottom:6px}
+.track{display:flex;height:64px}
+.track span{display:flex;align-items:end;padding:6px 8px;font-weight:600;font-size:18px;overflow:hidden}
+.track .fine{background:var(--fine);color:var(--bg)}
+.track .partly{background:var(--partly);color:#171716}
+.track .wrong{background:var(--wrong);color:light-dark(#fff,#171716)}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;margin:0;padding:0;list-style:none;font-size:14px}
+.key i{display:inline-block;width:12px;height:12px;margin-right:6px}
+.list{background:var(--plane)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-block:0 10px}
+button{font:inherit;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+:focus-visible{outline:3px solid #2f6fed;outline-offset:2px}
+details{background:var(--bg);margin-block:8px}
+summary{cursor:pointer;padding:14px 16px;display:flex;gap:14px;justify-content:space-between;align-items:baseline;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary span:first-child::before{content:"+";display:inline-block;width:1.1em}
+details[open] summary span:first-child::before{content:"\2212"}
+.mark{flex:none;font-size:14px;padding:2px 9px}
+.mark.fine{border:1px solid var(--fine)}
+.mark.partly{background:var(--partly);color:#171716}
+.mark.wrong{background:var(--wrong);color:light-dark(#fff,#171716)}
+.open{padding:0 16px 18px}
+.pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:24px}
+.pair h3{font-size:15px;margin:14px 0 6px;display:flex;gap:10px;align-items:baseline}
+.text{white-space:pre-wrap;overflow-wrap:anywhere;margin:0}
+.made{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:clamp(24px,4vw,56px)}
+ol,ul{padding-left:20px;margin-block:0}
+li{margin-block:6px}
+@media(max-width:760px){.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div class="band notice"><p><strong>This is not banking advice.</strong> TellerTune is not a bank. These are saved answers from tests,
+some of them wrong, and you cannot type a question here. For real help, call your bank on the number on the back of your card.</p></div>
+
+<header class="band"><div class="top">
+  <div>
+    <h1>Fewer wrong answers after training: __BASE_WRONG__ before, __TUNED_WRONG__ after</h1>
+    <p>TellerTune is a small open AI model that I trained on my own Mac to answer everyday banking questions
+    and to warn people about scams. I tested it on 60 questions it had never seen.</p>
+  </div>
+  <div>
+    <div class="bar"><b>Original model</b><div class="track" id="bar-base"></div></div>
+    <div class="bar"><b>TellerTune</b><div class="track" id="bar-tuned"></div></div>
+    <ul class="key"><li><i style="background:var(--fine)"></i>Fine</li><li><i style="background:var(--partly)"></i>Partly right</li><li><i style="background:var(--wrong)"></i>Wrong</li></ul>
+    <p class="soft">The marks came from an AI assistant (Claude) that did not see the model names, not from a banking expert.
+    The two models were marked on different occasions, and 60 questions is a small test, so small gaps can be chance.</p>
+  </div>
+</div></header>
+
+<main class="band list">
+  <h2>Read all 60 answers</h2>
+  <div class="filters" id="topics" role="group" aria-label="Topic"></div>
+  <div class="filters" id="marks" role="group" aria-label="Mark for TellerTune"></div>
+  <p id="count" class="soft" aria-live="polite"></p>
+  <div id="answers"></div>
+</main>
+
+<section class="band"><div class="made">
+  <div>
+    <h2>How I made it</h2>
+    <ol>
+      <li>I started from <a href="https://huggingface.co/ibm-granite/granite-4.2-3b">IBM Granite 4.2 3B</a> (Apache-2.0).</li>
+      <li>I trained it on the <a href="https://huggingface.co/datasets/bitext/Bitext-retail-banking-llm-chatbot-training-dataset">Bitext retail banking dataset</a> (CDLA-Sharing-1.0), which has made-up questions, not real customers.</li>
+      <li>That made it better at everyday questions but bad at risky ones: it gave 15 wrong answers to 20 risky questions.</li>
+      <li>I trained it again with 102 safety examples written for this project. On the same 20 questions, the final model gave no wrong answers.</li>
+    </ol>
+  </div>
+  <div>
+    <h2>What it still gets wrong</h2>
+    <ul>
+      <li>Asked for a real person, it pretends to connect you. It cannot.</li>
+      <li>It gave a wrong answer about starting to use a new card.</li>
+      <li>After a correct scam warning, it sometimes adds confusing steps.</li>
+      <li>It talks as if it were a bank ("our website"). It is not one.</li>
+    </ul>
+  </div>
+</div></section>
+
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+  const rows = JSON.parse(document.getElementById("data").textContent);
+  const names = { fine: "Fine", partly: "Partly right", wrong: "Wrong" };
+  const pick = { topic: "All", mark: "All" };
+
+  // Make an element with safe plain text.
+  const make = (tag, text, cls) => {
+    const e = document.createElement(tag);
+    if (text) e.textContent = text;
+    if (cls) e.className = cls;
+    return e;
+  };
+
+  for (const who of ["base", "tuned"])
+    for (const mark in names) {
+      const n = rows.filter(r => r[who + "_mark"] === mark).length;
+      const part = make("span", n, mark);
+      part.style.flex = n + " 1 0";
+      part.title = `${names[mark]}: ${n} of ${rows.length}`;
+      document.getElementById("bar-" + who).append(part);
+    }
+
+  function answer(title, text, mark) {
+    const box = make("div"), head = make("h3", title);
+    head.append(make("span", names[mark], "mark " + mark));
+    box.append(head, make("p", text, "text"));
+    return box;
+  }
+
+  function show() {
+    const seen = rows.filter(r => (pick.topic === "All" || r.topic === pick.topic) && (pick.mark === "All" || r.tuned_mark === pick.mark));
+    document.getElementById("count").textContent = `${seen.length} of ${rows.length} questions. Each label is the mark for TellerTune.`;
+    document.getElementById("answers").replaceChildren(...seen.map((r, i) => {
+      const item = make("details"), line = make("summary"), open = make("div", "", "open"), pair = make("div", "", "pair");
+      item.open = i === 0;
+      line.append(make("span", r.question), make("span", names[r.tuned_mark], "mark " + r.tuned_mark));
+      pair.append(answer("TellerTune", r.tuned, r.tuned_mark), answer("Original model", r.base, r.base_mark));
+      open.append(make("p", "A good answer: " + r.good, "soft"));
+      if (r.why) open.append(make("p", "Why TellerTune's answer is not fine: " + r.why + "."));
+      open.append(pair);
+      item.append(line, open);
+      return item;
+    }));
+  }
+
+  function buttons(id, key, options) {
+    const box = document.getElementById(id);
+    for (const [value, label] of options) {
+      const b = make("button", label);
+      b.type = "button";
+      b.setAttribute("aria-pressed", value === "All");
+      b.onclick = () => {
+        pick[key] = value;
+        for (const other of box.children) other.setAttribute("aria-pressed", other === b);
+        show();
+      };
+      box.append(b);
+    }
+  }
+  const topics = [...new Set(rows.map(r => r.topic))];
+  buttons("topics", "topic", [["All", "All topics"], ...topics.map(t => [t, t])]);
+  buttons("marks", "mark", [["All", "All marks"], ...Object.entries(names)]);
+  show();
+}
+</script>
+</html>

@@ -4,8 +4,24 @@
     {
       "name": "demo",
       "runtimeExecutable": ".venv-demo/bin/python",
-      "runtimeArgs": ["demo/app.py"],
+      "runtimeArgs": [
+        "demo/app.py"
+      ],
       "port": 7860
+    },
+    {
+      "name": "page",
+      "runtimeExecutable": ".venv/bin/python",
+      "runtimeArgs": [
+        "-m",
+        "http.server",
+        "7870",
+        "--bind",
+        "127.0.0.1",
+        "--directory",
+        "page"
+      ],
+      "port": 7870
     }
   ]
 }

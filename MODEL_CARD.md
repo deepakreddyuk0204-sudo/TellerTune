@@ -20,7 +20,7 @@ It is a portfolio project. **It is not banking advice, not a product, and not co
    [Bitext retail banking dataset](https://huggingface.co/datasets/bitext/Bitext-retail-banking-llm-chatbot-training-dataset)
    (CDLA-Sharing-1.0). Rows that asked customers for a PIN, password or security code were removed.
 3. That first model was better at everyday questions but answered risky questions badly, so it had
-   450 more steps on 102 hand-written safety examples mixed with everyday ones.
+   450 more steps on 102 safety examples, written for this project, mixed with everyday ones.
 4. The add-on was merged into the full-size model and tested again.
 
 ## Results

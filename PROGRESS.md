@@ -7,7 +7,7 @@
 | 3. Baseline | Done (2026-12-25) |
 | 4. Training | Done (2026-12-25) |
 | 5. Evaluation | Done (2026-12-25). Safety mostly fixed, everyday answers about as good as the base model |
-| 6. Deploy | Merged, re-tested and working on this Mac (2026-12-25). Not online yet: needs the owner's Hugging Face login |
+| 6. Deploy | Page of saved answers is online and private (2026-12-25). Live demo works on this Mac; it can go online from 2027-01-24 |
 | 7. Portfolio | Not started |
 
 ## Phase 1: Setup
@@ -314,13 +314,34 @@ The page warns about both.
 - Merging changes the wording of almost every answer, so a merged model must be tested again.
 - Trying the page like a visitor found two problems that the exam could not show.
 
-**Next:** the owner logs in to Hugging Face. Then upload the model and the Space, both private, and test online.
-A private Space needs a read-only token to load a private model. The owner adds it in the Space settings, never in chat.
+### Part 2: upload (2026-12-25)
+
+**The demo page (Space) could not be created.** Hugging Face's answer (error 402):
+"Your account must be at least 30 days old to host ZeroGPU Spaces for free. Subscribe to PRO to host Spaces with
+ZeroGPU, or request a community grant." The account was made on 2026-12-25 at 13:09 UTC, so the free way
+opens on 2027-01-24 in the afternoon. Nothing was paid and no Space exists.
+
+After that date, run `scripts/08_upload.py demo`. It attaches the private model to the Space as a read-only folder (`/model`), so no extra token should be
+needed. This is not tested yet. The login on this Mac expires on 2027-01-24, so log in again first.
+
+### Part 3: page of saved answers (2026-12-25)
+
+**Done:** `scripts/09_make_page.py` fills `page/template.html` with all 60 questions, both models' answers and the
+marks, straight from `results/`. The page is a free static Space, `tellertune-examples`, and it is private.
+
+**Proof:**
+- The counts on the page match the judgement files: original 41 / 11 / 8, TellerTune 44 / 14 / 2.
+- The online file is identical to `page/index.html`. Without the owner's login, the page and the model both answer "401".
+- Checked in a browser: filters, phone and computer size, light and dark, no errors.
+- The page shows the failures, says who gave the marks, and says it is not banking advice.
+
+**Model upload:** started on 2026-12-25. At 0.6 to 0.8 MB per second it can take up to 2.5 hours or more.
+
+**Next:** Phase 7, the README and a private GitHub repository. The live demo follows from 2027-01-24.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
   close other apps before the long training run in Phase 4.
-- Free Gradio hosting (ZeroGPU) needs a Hugging Face account older than 30 days with a
-  verified email. Not confirmed yet.
+- Free Gradio hosting (ZeroGPU) opens for this account on 2027-01-24. The email must also be verified: not confirmed yet.
 - Commits carry the email in the git settings. Decide before the first push (Phase 7)
   whether to use GitHub's private email instead.
