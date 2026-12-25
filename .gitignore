@@ -16,3 +16,7 @@ adapters/
 
 # Model answers to Bitext questions (they contain Bitext data)
 results/*_test.jsonl
+
+# Blind test files (made again each time)
+results/blind_test.html
+results/blind_key.json

@@ -28,6 +28,7 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
 - Demo: Gradio on Hugging Face ZeroGPU (free account). It must say it is not banking advice.
 - Evaluation: same test questions for both models, plus about 30 new hand-written questions.
   Always show failures too.
+- Do not put the first trained model (step 1,000, 2026-12-25) online: it became less safe (see PROGRESS.md, Phase 5).
 - `results/*_test.jsonl` contains Bitext questions, so it stays out of git.
 
 ## Commands
@@ -41,7 +42,9 @@ Run these from the project folder.
 - Download the model: `.venv/bin/hf download ibm-granite/granite-4.2-3b --revision 4e9c275e232f10211ec88644d106a1f6a1b60e06 --local-dir models/granite-4.2-3b`
 - Make the 4-bit copy: `.venv/bin/mlx_lm.convert --hf-path models/granite-4.2-3b --mlx-path models/granite-4bit -q --q-bits 4`
 - Ask a model the test questions: `.venv/bin/python scripts/04_ask_model.py --model models/granite-4bit --name base-4bit`
-- Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit base-full`
+- Ask the trained model: `.venv/bin/python scripts/04_ask_model.py --model models/granite-4bit --adapter adapters/tellertune --name tuned-4bit`
+- Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit tuned-4bit`
+- Make the blind test page: `.venv/bin/python scripts/06_blind_test.py base-4bit tuned-4bit`
 - Test the scoring rules: `.venv/bin/python scripts/test_score.py`
 - Measure loss: `.venv/bin/mlx_lm.lora --model models/granite-4bit --adapter-path "" --data data --test --mask-prompt --batch-size 4 --test-batches 100`
 - Train: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml` (69 minutes; the result is `adapters/tellertune`)
