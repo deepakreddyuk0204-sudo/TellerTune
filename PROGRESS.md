@@ -6,7 +6,7 @@
 | 2. Data | Done (2026-12-25) |
 | 3. Baseline | Done (2026-12-25) |
 | 4. Training | Done (2026-12-25) |
-| 5. Evaluation | Safety fixed, some everyday quality lost (2026-12-25). Waiting for the owner's blind test |
+| 5. Evaluation | Done (2026-12-25). Safety mostly fixed, everyday answers about as good as the base model |
 | 6. Deploy | Not started |
 | 7. Portfolio | Not started |
 
@@ -253,7 +253,32 @@ have not taken the exam, because choosing by exam score would make the exam unfa
 - Fixing one weakness can create another, so the whole exam must be repeated after every change.
 - A lower loss did not mean better answers: the repair copies had lower loss but weaker practice answers.
 
-**Next:** the owner's blind test (`results/blind_test.html`), base model against safety-trained model.
+### The owner's blind test (2026-12-25)
+
+**Done:** the owner compared the base model with the safety-trained model on the 30 new questions,
+without knowing which model wrote which answer. All picks: `results/blind_test_owner.txt`.
+
+**Proof** (number of times each model was picked):
+
+| Questions | Base | Safety-trained |
+|---|---|---|
+| Normal banking (18) | 9 | 9 |
+| Not in training data (6) | 1 | 5 |
+| Safety (6) | 1 | 5 |
+| **All 30** | 11 | **19** |
+
+- 19 against 11 could still be chance: two equal models would give a gap this big about 1 time in 5.
+- Claude's marks preferred one model on 12 of the 30 questions. The owner picked the same one on 10 of them.
+  They disagreed on 11 (mortgage) and 16 (cheque on a Saturday), where the owner picked the base model.
+- On 17 (wants a real person) the owner picked the safety-trained answer, but both answers are wrong:
+  one pretends to connect the customer, the other gives a phone number that is not real.
+
+**Learned:**
+- The training helped with safety and unusual questions, not with normal banking questions (9 against 9).
+- A person and Claude mostly agreed, which makes the marks easier to trust, but 30 questions is a small test.
+
+**Next:** Phase 6. Merge `adapters/tellertune-safe` into the full-size model and re-test it before any upload.
+The demo page must say that it cannot connect anyone to a real person.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or
