@@ -8,7 +8,7 @@
 | 4. Training | Done (2026-12-25) |
 | 5. Evaluation | Done (2026-12-25). Safety mostly fixed, everyday answers about as good as the base model |
 | 6. Deploy | Page of saved answers is online and private (2026-12-25). Live demo works on this Mac; it can go online from 2027-01-24 |
-| 7. Portfolio | README written and tested (2026-12-25). Not on GitHub yet |
+| 7. Portfolio | README done, private GitHub repository pushed (2026-12-25). Waiting for "publish" |
 
 ## Phase 1: Setup
 
@@ -359,7 +359,23 @@ marks, straight from `results/`. The page is a free static Space, `tellertune-ex
 **Email hidden (2026-12-25):** all commits now use GitHub's private address, and new commits in this folder do too.
 Files, dates and messages did not change. A copy of the old history is in `.git/before-email-change.bundle`, which is never pushed.
 
-**Next:** push to a private GitHub repository. The code has no licence yet.
+### Part 2: private GitHub repository (2026-12-25)
+
+**Done:** installed GitHub's command-line tool 2.108.0 in `.tools/` (checksum and signature checked; git ignores it).
+The owner approved the login. Created `TellerTune` as a private repository and pushed the project.
+
+**Proof:** GitHub's newest commit and its 50 files match this Mac. Every commit uses the private address. Without the owner's
+login the page answers "404".
+
+**Learned:**
+- Check that a repository is private before pushing to it, not after.
+- Commits carry your email address, so set a private one before the first push.
+
+**Left to do:**
+1. Finish the model upload to Hugging Face and check it.
+2. Choose a licence for the code.
+3. When the owner says "publish": make the GitHub repository, the page of saved answers and the model public.
+4. From 2027-01-24: put the live demo online, test it, and add its link to the README.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or

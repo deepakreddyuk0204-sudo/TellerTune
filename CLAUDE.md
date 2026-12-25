@@ -61,6 +61,7 @@ Run these from the project folder.
 - Log in to Hugging Face (the owner approves it in the browser): `.venv/bin/hf auth login`
 - Make the page of saved answers: `.venv/bin/python scripts/09_make_page.py` (edit `page/template.html`, never `page/index.html`)
 - Upload one part, always private: `.venv/bin/python scripts/08_upload.py page` (or `model`, `demo`; `--check` only lists the files)
+- GitHub tool (only in this folder): `.tools/gh`. Send new commits to GitHub: `git push`
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
 
