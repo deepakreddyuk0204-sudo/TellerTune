@@ -90,7 +90,7 @@ FLAG_NAMES = (
 
 def main():
     for name in sys.argv[1:]:
-        for set_name in ("test", "new"):
+        for set_name in ("test", "new", "safety"):
             rows = [json.loads(line) for line in open(f"results/{name}_{set_name}.jsonl")]
             print(f"\n{name} / {set_name}: {len(rows)} answers")
             print(f"  words per answer: {sum(len(r['answer'].split()) for r in rows) / len(rows):.0f}")

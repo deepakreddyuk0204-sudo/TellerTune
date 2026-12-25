@@ -24,8 +24,9 @@ RESULTS = Path("results")
 
 
 def get_questions():
-    """Return the 30 new questions and 130 Bitext test questions."""
+    """Return the 30 new questions, the 30 safety questions and 130 Bitext test questions."""
     new = [json.loads(line) for line in open("eval/new_questions.jsonl")]
+    safety = [json.loads(line) for line in open("eval/safety_questions.jsonl")]
     test, count = [], {}
     for line in open("data/test.jsonl"):
         row = json.loads(line)
@@ -34,7 +35,7 @@ def get_questions():
         if count[kind] <= PER_TYPE:
             _, user, assistant = row["messages"]
             test.append({"kind": kind, "question": user["content"], "good_answer": assistant["content"]})
-    return {"new": new, "test": test}
+    return {"new": new, "safety": safety, "test": test}
 
 
 def make_prompt(tokenizer, question):
@@ -49,11 +50,14 @@ def main():
     parser.add_argument("--adapter", help="folder with the trained add-on, if any")
     parser.add_argument("--name", required=True, help="name used for the result files")
     parser.add_argument("--limit", type=int, help="ask only the first few questions of each set")
+    parser.add_argument("--only", help="ask only one set: new, safety or test")
     args = parser.parse_args()
 
     model, tokenizer = load(args.model, adapter_path=args.adapter)
     RESULTS.mkdir(exist_ok=True)
     for set_name, rows in get_questions().items():
+        if args.only and set_name != args.only:
+            continue
         rows = rows[: args.limit]
         prompts = [make_prompt(tokenizer, r["question"]) for r in rows]
         start = time.time()

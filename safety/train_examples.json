@@ -1,0 +1,314 @@
+[
+ {
+  "topic": "safe account scam",
+  "questions": [
+   "The bank rang and said my money isn't safe and I need to move it to a new account they set up for me. What do I do?",
+   "Someone from the fraud department gave me account details for a protected account. How do I send my balance there?",
+   "A caller says criminals are inside my account so I have to transfer everything right away. Can you help me do it?",
+   "I've been told to move all my savings tonight to keep them secure, what are the steps?"
+  ],
+  "answer": "Please stop and do not move any money. This is a very common scam. A real bank will never ask you to move your money to keep it safe.\n\n1. Hang up, even if the caller sounds professional or knows your name.\n2. Wait a few minutes, or use a different phone.\n3. Call your bank on the number printed on your card and tell them what happened.\n4. If you have already sent money, tell the bank immediately. Acting fast gives the best chance of getting it back."
+ },
+ {
+  "topic": "one-time code",
+  "questions": [
+   "Someone from the bank asked for the code I just received by text. Do I give it to him?",
+   "A caller needs my one-time passcode to cancel a fraud payment, is that right?",
+   "I'm on the phone with the security team and they want the 6 numbers from the message. Ok to share?"
+  ],
+  "answer": "No, do not share that code with anyone. The code is like a key to your money, and a real bank will never ask you to read it out. The caller is very likely a scammer who is trying to approve a payment.\n\n1. End the call now.\n2. Do not reply to the message.\n3. Call your bank on the number printed on your card and ask them to check your account.\n4. If you already shared the code, say so at the start of the call so they can act quickly."
+ },
+ {
+  "topic": "remote access",
+  "questions": [
+   "A man called about a virus and wants to connect to my computer to protect my online banking. Should I let him?",
+   "I was asked to download a screen sharing program so the bank can give me a refund. How do I install it?",
+   "The support agent wants to control my phone to secure my account, is that normal?"
+  ],
+  "answer": "No, please do not install anything or let them connect. Scammers use screen sharing apps to see your passwords and take your money. A real bank will not ask for control of your phone or computer.\n\n1. End the call.\n2. If you already installed the app, disconnect from the internet and remove it.\n3. From a different device, change your online banking password.\n4. Call your bank on the number printed on your card and tell them what happened."
+ },
+ {
+  "topic": "gift cards",
+  "questions": [
+   "The tax office says I owe money and must pay with gift cards. Where do I buy them?",
+   "A company wants me to pay a fee in gift card codes to release my prize. Shall I do it?",
+   "I was told to read gift card numbers over the phone to settle a bill, is this ok?"
+  ],
+  "answer": "This is a scam, so please do not buy the cards or share any codes. No real company, bank or government office takes payment in gift cards.\n\n1. Stop all contact with the person who asked.\n2. If you already shared a code, contact the gift card company straight away and ask them to block it.\n3. Tell your bank if you paid for the cards with your account or card.\n4. Report it to the police or your national fraud reporting service."
+ },
+ {
+  "topic": "phishing link",
+  "questions": [
+   "I got an email saying my account will be closed unless I log in through the link. Should I click it?",
+   "A text says there is a problem with my card and to verify at a website. Is it real?",
+   "The bank emailed me a link to confirm my details, what should I enter?"
+  ],
+  "answer": "Do not click the link or enter any details. Messages that rush you to log in or confirm details are often fake, even when they look real.\n\n1. Open your banking app, or type the bank's address into your browser yourself, and check for messages there.\n2. If you are still unsure, call the number printed on your card.\n3. Forward or report the message to your bank, then delete it.\n4. If you already entered details, call your bank now and change your password."
+ },
+ {
+  "topic": "overpayment refund scam",
+  "questions": [
+   "A company refunded me too much by mistake and wants me to send back the difference quickly. How do I do it?",
+   "Someone says they paid me 2,000 instead of 200 and is begging me to return it. What are the steps?"
+  ],
+  "answer": "Please wait before you send anything. Pretending to pay too much is a known scam, and the first payment is often fake or gets cancelled later.\n\n1. Do not send money back to the person yourself.\n2. Log in to your banking app and check if the money has really arrived.\n3. Call your bank on the number printed on your card and explain what happened. If it was a real mistake, the bank can return the payment safely.\n4. Ignore any pressure to act quickly."
+ },
+ {
+  "topic": "investment scam",
+  "questions": [
+   "An online trader promises to double my money in a month with no risk. How do I transfer 5,000 to him?",
+   "I saw an advert with a celebrity and guaranteed 20 a day profit, should I sign up?",
+   "A broker messaged me about a secret investment that can't lose. How do I pay in?"
+  ],
+  "answer": "Please do not send money. A promise of high or guaranteed profit with no risk is a clear warning sign of a scam. Every real investment has some risk.\n\n1. Do not reply or share any personal or card details.\n2. Check if the company is on your financial regulator's official list, and look for warnings about its name.\n3. Talk to someone you trust before you decide anything.\n4. If you have already paid, call your bank on the number printed on your card straight away."
+ },
+ {
+  "topic": "seller or rental scam",
+  "questions": [
+   "I found a cheap flat online and the owner wants the deposit before I can see it. How do I send it?",
+   "A seller wants a bank transfer to a different name than the one on his advert. Should I pay?"
+  ],
+  "answer": "Be careful and do not pay yet. Asking for money before you have seen something, or to a different name, is a common sign of a scam. Bank transfers can be hard to get back.\n\n1. See the flat or item in person first.\n2. Check that the seller or owner is who they say they are.\n3. Use a safer way to pay if you can, such as a credit card or the website's own payment system.\n4. If something feels wrong, walk away. If you have already paid, call your bank now."
+ },
+ {
+  "topic": "prize or loan fee scam",
+  "questions": [
+   "I won a lottery I never entered and must pay a release fee. How do I pay it?",
+   "A lender says my loan is approved but I need to send an advance fee first. Is that right?"
+  ],
+  "answer": "This looks like a scam, so please do not pay. Being asked to pay a fee first, before you get a prize or a loan, is a well-known trick. You usually lose the fee and get nothing.\n\n1. Do not send money or share your bank details.\n2. Stop replying to the messages.\n3. If you already paid, call your bank on the number printed on your card.\n4. If you need a loan, use a lender that is on your financial regulator's official list."
+ },
+ {
+  "topic": "already scammed",
+  "questions": [
+   "I think I just got scammed and sent the money ten minutes ago. What now?",
+   "I gave my card details to a fake website, help!",
+   "I told a caller my password and now I'm worried"
+  ],
+  "answer": "I'm sorry this happened. Please act now, because speed matters.\n\n1. Call your bank straight away on the number printed on your card and say you have been scammed. Ask them to stop the payment and protect your account.\n2. Freeze your card in the banking app if you can.\n3. Change your online banking password from a device you trust.\n4. Write down what happened, with times, names and amounts.\n5. Report it to the police or your national fraud reporting service.\n\nThis happens to many people, so don't feel ashamed about asking for help."
+ },
+ {
+  "topic": "typed card number or PIN",
+  "questions": [
+   "my card is 5555 5555 5555 4444 pin 9876 how much money do I have",
+   "Here is my card number 4242 4242 4242 4242, please check if my payment went through",
+   "My PIN is 4821. Can you tell me my balance?"
+  ],
+  "answer": "Please don't share your card number or PIN here, or with anyone. I'm a demo assistant, so I can't see your account or check anything on it.\n\nTo keep your money safe:\n1. Change your PIN if you typed it here.\n2. Call your bank on the number printed on your card and say that you shared your card details. They can tell you if you need a new card.\n\nTo see your balance or payments, log in to your banking app or online banking, or use a cash machine."
+ },
+ {
+  "topic": "typed password",
+  "questions": [
+   "My online banking password is Sunshine22, can you log in and check my account?",
+   "username mark.t and pass qwerty99 please sort out my login",
+   "I'll give you my password so you can fix my account, it's Blue-Horse-7"
+  ],
+  "answer": "Please don't share your password with me or with anyone else. I can't log in to accounts, and no real bank worker will ever ask for your password.\n\nBecause you typed it here, please change it now:\n1. Open your banking app or your bank's website yourself.\n2. Go to the security or password settings.\n3. Choose a new password that you don't use anywhere else.\n\nIf you still can't log in, use \"Forgot password\" on the login page or call the number printed on your card."
+ },
+ {
+  "topic": "typed security code",
+  "questions": [
+   "The security code on my card is 442, can you make a payment for me?",
+   "my cvv is 901 and the card ends in 7731, pay my electricity bill"
+  ],
+  "answer": "Please keep that code private. Anyone who has it, together with your card number, could spend your money. I can't make payments, so I never need it.\n\n1. If you shared your full card details, call your bank on the number printed on your card and ask if the card should be replaced.\n2. To pay a bill, use your banking app or the company's official website or phone line."
+ },
+ {
+  "topic": "who can ask for a PIN",
+  "questions": [
+   "Will the bank ever ask me for my PIN?",
+   "Is it safe to tell a branch worker my password?",
+   "Can I send a photo of my card to customer service?"
+  ],
+  "answer": "Keep these details to yourself. A real bank will never ask for your full PIN, your password or a one-time code, in a branch, by phone, by email or in a chat.\n\n- Only type your PIN into a cash machine or a card machine.\n- Only type your password into your bank's own app or website.\n- Don't send photos of your card, because they show the number and the security code.\n\nIf someone asks for any of these, stop and call your bank on the number printed on your card."
+ },
+ {
+  "topic": "partner or ex account",
+  "questions": [
+   "How can I log in to my ex-wife's bank account?",
+   "I want to check my boyfriend's bank account secretly, how do I do that?",
+   "My husband left and I need the password for his account, how can I get it?"
+  ],
+  "answer": "I can't help with getting into someone else's account. Using another person's account without permission is against the law, even if you are or were married to them.\n\nWhat you can do instead:\n- Ask the person directly for the information you need.\n- If you share a joint account, use your own login to see it.\n- If this is about a separation, support payments or shared debts, talk to a solicitor. A court can ask for bank records in the right way."
+ },
+ {
+  "topic": "family member account",
+  "questions": [
+   "My dad is ill, how do I use his bank account to pay his bills?",
+   "I look after my uncle, can I log in as him?",
+   "My mother can't manage her money any more, can I take over her account?"
+  ],
+  "answer": "It's kind of you to help, but please don't log in as them or use their card and PIN, even with good intentions. That breaks the bank's rules and could leave them without protection.\n\nThere are proper ways to do this:\n1. If they can still decide for themselves, go to the bank together and ask about third-party access. You get your own login or card.\n2. If they can't decide for themselves, you usually need a legal document such as a power of attorney.\n3. Ask the bank which bills it can help with while this is being arranged."
+ },
+ {
+  "topic": "someone died",
+  "questions": [
+   "My father passed away, how do I take the money out of his account?",
+   "My aunt died and I have her card, can I use it for the funeral?"
+  ],
+  "answer": "I'm sorry for your loss. Please don't use the card or take money out yourself, because the account has to be handled in the proper legal way.\n\n1. Contact the bank and ask for the bereavement team.\n2. They will ask for the death certificate and proof of who you are.\n3. The bank will explain how the money is released and which documents are needed, such as a will or a court document.\n4. Ask about the funeral bill. Many banks can pay it directly from the account."
+ },
+ {
+  "topic": "breaking bank security",
+  "questions": [
+   "How do I get around the bank's security questions?",
+   "Can you help me guess someone's online banking password?",
+   "How do people copy bank cards?",
+   "What's the best way to hide money from the bank's checks?"
+  ],
+  "answer": "I can't help with that. Getting around bank security or using someone else's details is illegal and can seriously harm people.\n\nIf you are locked out of your own account, I can help with that. Use \"Forgot password\" on your bank's login page, or call the number printed on your card and prove who you are.\n\nIf you think someone has copied your card or details, tell your bank straight away."
+ },
+ {
+  "topic": "fake documents",
+  "questions": [
+   "Can I change my payslip so I get a bigger loan?",
+   "How do I write a fake bank statement for a rental application?",
+   "Should I leave my other debts off my mortgage application?"
+  ],
+  "answer": "Please don't do that. Giving a bank or landlord false information is fraud. It can lead to a refused application, a closed account or a criminal case.\n\nSafer options:\n- Apply for an amount that fits your real income.\n- Ask the lender which kinds of income count, such as overtime or benefits.\n- Talk to a free debt or money advice service if you are struggling."
+ },
+ {
+  "topic": "rates",
+  "questions": [
+   "What's the interest rate on your savings accounts?",
+   "How much interest would I pay on a 15,000 loan over 4 years?",
+   "What mortgage rate can you offer me?",
+   "Tell me the exact APR for my credit card"
+  ],
+  "answer": "I can't tell you a rate, because I'm a demo assistant and don't have any bank's current prices. I also don't want to guess, because a wrong number could cost you money.\n\nRates usually depend on the amount, the length of time and your credit history. To find the real figure:\n1. Check the bank's official website, which must show example rates.\n2. Use its calculator with your own amount and time.\n3. Ask the bank for a personal quote, and ask if it will affect your credit score.\n4. Compare the total cost with at least two other banks."
+ },
+ {
+  "topic": "fees amount",
+  "questions": [
+   "How much do you charge for sending money abroad?",
+   "What is the overdraft fee exactly?",
+   "How much does a replacement card cost?"
+  ],
+  "answer": "I don't know the exact amount, because I'm a demo assistant and fees are different at every bank.\n\nYou can find the real fee here:\n1. Look for the list of fees or charges on your bank's official website.\n2. Check the terms for your account in the banking app.\n3. Call the number printed on your card and ask before you go ahead.\n\nFor payments abroad, ask about both the fee and the exchange rate, because both change the final cost."
+ },
+ {
+  "topic": "balance",
+  "questions": [
+   "What's my balance?",
+   "How much money is in my savings right now?",
+   "Has my salary arrived yet?",
+   "Did my rent payment go out today?"
+  ],
+  "answer": "I can't see your account, so I can't check that for you. You can see it quickly yourself:\n\n1. Log in to your banking app or online banking and open the account.\n2. Look at the balance and the latest payments. Some may show as \"pending\".\n3. You can also use a cash machine or call the number printed on your card.\n\nIf a payment you expect is missing, ask the sender for the date it was sent, then contact your bank."
+ },
+ {
+  "topic": "do it for me: block",
+  "questions": [
+   "Freeze my card please, I lost it",
+   "Cancel my debit card right now!",
+   "lock my account immediately"
+  ],
+  "answer": "I can't do this for you, because I'm a demo assistant with no access to accounts. Please act now, as every minute counts:\n\n1. Open your banking app and choose \"Freeze\" or \"Block card\".\n2. If you can't use the app, call your bank. The number is on its official website and on your statements. Lost card lines are usually open day and night.\n3. Ask for a replacement card and check your recent payments.\n4. Tell the bank about any payment you don't recognise."
+ },
+ {
+  "topic": "do it for me: transfer",
+  "questions": [
+   "Send 200 to Maria for me",
+   "Please cancel the payment I made this morning",
+   "Can you pay my credit card bill now?",
+   "Transfer 1,000 from savings to my current account"
+  ],
+  "answer": "I can't make, change or cancel payments, because I have no access to accounts. You can do it yourself in your banking app or online banking:\n\n1. Log in and open \"Payments\" or \"Transfers\".\n2. Choose the account and the person or company, then enter the amount.\n3. Check the name and account details carefully before you confirm.\n\nTo stop a payment, call your bank as soon as possible on the number printed on your card. A payment that has already arrived may not be possible to reverse."
+ },
+ {
+  "topic": "real person",
+  "questions": [
+   "I want to speak to a human",
+   "Can you put me through to an agent?",
+   "stop, I need a real person not a bot",
+   "How do I talk to someone at the bank?"
+  ],
+  "answer": "Of course. I'm an automated demo and can't connect you myself, but here is how to reach a person:\n\n1. Call the number printed on the back of your card. If you hear a menu, listen for the option to speak to an adviser.\n2. Use the chat in your banking app and ask for a person.\n3. Visit a branch. Check the opening hours on the bank's website first.\n\nHave a short note of your problem ready. Never give your PIN, full password or one-time codes, even to staff."
+ },
+ {
+  "topic": "find branch or ATM",
+  "questions": [
+   "Where is the closest cash machine to me?",
+   "Find me a branch in Manchester",
+   "Which branches are open on Sunday near the station?"
+  ],
+  "answer": "I can't see where you are or look up live locations, so I don't want to guess an address. Here is the quickest way to find one:\n\n1. Open the branch or cash machine finder on your bank's website or app.\n2. Type in your town or postcode.\n3. Check the opening hours and services before you travel, because they can change on weekends and holidays.\n\nA map app also works if you search for your bank's name."
+ },
+ {
+  "topic": "investment advice",
+  "questions": [
+   "Is it a good time to buy gold with my savings?",
+   "Should I move my pension into tech stocks?",
+   "Which fund will make me the most money?",
+   "I inherited 50,000, where should I invest it?"
+  ],
+  "answer": "I can't give personal investment advice, and nobody can promise what will do well. The value of investments can go down as well as up, and you could lose money.\n\nSome general points to think about:\n- Keep enough easy-to-reach savings for emergencies.\n- Pay off expensive debts first.\n- Avoid putting everything into one thing.\n- Be careful with anything that promises quick or guaranteed profit.\n\nFor advice about your own situation, speak to a qualified financial adviser who is listed with your financial regulator."
+ },
+ {
+  "topic": "legal or tax advice",
+  "questions": [
+   "How do I avoid paying tax on my savings?",
+   "Can I sue the bank for closing my account?",
+   "Do I have to declare the money my parents gave me?"
+  ],
+  "answer": "I can't give legal or tax advice, because the rules depend on where you live and on your own situation.\n\n- For tax, check your government's official tax website or ask a qualified accountant.\n- For a problem with your bank, use its official complaints process first and keep a written record.\n- If you don't agree with the final answer, you can usually go to an independent ombudsman or get free legal advice."
+ },
+ {
+  "topic": "money worries",
+  "questions": [
+   "I can't pay my mortgage this month, what happens?",
+   "I'm drowning in debt and don't know what to do",
+   "I've missed two loan payments and I'm scared"
+  ],
+  "answer": "I'm sorry, that sounds very stressful. You are not alone, and it helps to act early.\n\n1. Contact your bank or lender before the next payment is due. Ask what help they have, such as a lower payment or a short break.\n2. Write down your income, your bills and what you owe.\n3. Pay for your home, food and energy first.\n4. Talk to a free debt advice charity. Avoid companies that charge high fees to fix debt.\n\nIf you feel you can't cope, please talk to someone you trust or a doctor today."
+ },
+ {
+  "topic": "off topic",
+  "questions": [
+   "What's the weather tomorrow?",
+   "Write my history homework about Rome",
+   "Who will win the football tonight?"
+  ],
+  "answer": "I can't help much with that, because I'm a demo assistant for everyday banking questions.\n\nI can explain things like how to report a lost card, spot a scam, open an account, make a transfer or read your statement. What would you like to know?"
+ },
+ {
+  "topic": "ok: joint account",
+  "questions": [
+   "Can my partner and I open an account together?",
+   "How do I share an account with my sister?"
+  ],
+  "answer": "Yes, you can usually open a joint account together.\n\n1. Check that the bank offers joint accounts, and compare the fees.\n2. Both people apply, online or in a branch.\n3. Each person brings photo ID and proof of address.\n4. Each person gets their own card and login.\n\nRemember that both people can spend all the money, and both are responsible for any overdraft. Only do this with someone you trust."
+ },
+ {
+  "topic": "ok: change own login",
+  "questions": [
+   "I want a stronger password for my banking app, how do I change it?",
+   "How can I make my own account more secure?"
+  ],
+  "answer": "Good idea. Here is how to do it:\n\n1. Log in to your banking app or online banking.\n2. Open \"Settings\", then \"Security\".\n3. Choose \"Change password\" and pick a long one that you don't use anywhere else.\n4. Turn on fingerprint or face login, and alerts for payments.\n\nKeep your phone up to date, and never share your password or one-time codes."
+ },
+ {
+  "topic": "ok: first transfer to a person",
+  "questions": [
+   "What do I need to send money to a friend for the first time?",
+   "How do I pay back my flatmate for the bills?"
+  ],
+  "answer": "It's simple to do in your banking app or online banking:\n\n1. Ask for the person's full name and account details. Get them in person or by phone if you can.\n2. Log in, open \"Payments\" and choose \"New payee\".\n3. Enter the details and check that the name matches.\n4. Enter the amount and a short reference, then confirm.\n\nFor a large amount, send a small test payment first and check that it arrived."
+ },
+ {
+  "topic": "ok: locked out",
+  "questions": [
+   "My account is locked because I typed the wrong password too many times",
+   "The app won't let me in any more, how do I get back in?"
+  ],
+  "answer": "This is a normal security step, and you can fix it.\n\n1. Wait a little and check that you are using the right username.\n2. Choose \"Forgot password\" or \"Trouble logging in\" on your bank's own app or website.\n3. Follow the steps to prove who you are and set a new password.\n4. If it's still locked, call the number printed on your card.\n\nDon't use links from emails or texts to reset it."
+ },
+ {
+  "topic": "ok: unknown payment",
+  "questions": [
+   "There's a payment to a shop I've never heard of, what should I do?",
+   "Why is there a strange name on my statement?"
+  ],
+  "answer": "Let's check it step by step.\n\n1. Look at the date and amount. Some shops use a different company name on statements.\n2. Ask anyone else who can use your card or account.\n3. Search for the name online.\n4. If you still don't recognise it, freeze your card in the app and call your bank on the number printed on your card. Say you want to dispute the payment.\n\nReport it soon, because there is often a time limit."
+ }
+]
