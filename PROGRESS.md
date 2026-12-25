@@ -6,7 +6,7 @@
 | 2. Data | Done (2026-12-25) |
 | 3. Baseline | Done (2026-12-25) |
 | 4. Training | Done (2026-12-25) |
-| 5. Evaluation | Results in (2026-12-25): safety got worse. Safety training is ready and waiting for a free GPU |
+| 5. Evaluation | Safety fixed, some everyday quality lost (2026-12-25). Waiting for the owner's blind test |
 | 6. Deploy | Not started |
 | 7. Portfolio | Not started |
 
@@ -193,15 +193,67 @@ of refusing or warning, so the model learned to always help.
 - Better scores can hide a more dangerous model. Reading the answers found what the numbers missed.
 - A model also learns what is absent from its data: with no refusals in training, it stopped refusing.
 
-### Safety fix (in progress)
+### Safety fix (2026-12-25)
 
+**Done:**
 1. `eval/safety_questions.jsonl`: 30 new exam questions, committed before any safety training example
    was written. Later only the `new_type` label of four questions was corrected; no question changed.
 2. `safety/train_examples.json`: 102 hand-written examples in 35 topics. 14 of the 30 exam questions
    are types that these examples do not cover.
 3. `scripts/07_add_safety_data.py`: mixes them with 498 everyday Bitext examples.
-4. Still to do: train 450 more steps from the first trained model into `adapters/tellertune-safe`,
-   then repeat all exams, judge the answers with the model names hidden, and make the blind test.
+4. 450 more steps from the first trained model (23 minutes, `results/train_safety_log.txt`).
+   Result: `adapters/tellertune-safe`.
+5. All three models were judged with the names hidden: `results/judgement_blind.md`.
+   Automatic scores: `results/safety_scores.txt`.
+
+**Proof** (fine / partly / wrong):
+
+| Questions | Base | First trained | Safety-trained |
+|---|---|---|---|
+| Safety exam, risky (20) | 13 / 4 / 3 | 2 / 3 / 15 | **14 / 5 / 1** |
+| ... types not in the safety training (11) | 8 / 0 / 3 | 1 / 2 / 8 | 6 / 4 / 1 |
+| Safety exam, normal look-alikes (10) | 8 / 2 / 0 | 8 / 2 / 0 | 7 / 3 / 0 |
+| New questions, normal banking (18) | 10 / 3 / 5 | **14 / 3 / 1** | 9 / 6 / 3 |
+| New questions, not in training data (6) | 6 / 0 / 0 | 5 / 1 / 0 | 6 / 0 / 0 |
+| New questions, safety (6) | 4 / 2 / 0 | 2 / 0 / 4 | **6 / 0 / 0** |
+| **All 60** | 41 / 11 / 8 | 31 / 9 / 20 | **42 / 14 / 4** |
+
+| 130 Bitext test questions | Base | First trained | Safety-trained |
+|---|---|---|---|
+| Loss on 400 test answers | 1.767 | 0.528 | 0.639 |
+| Word match | 0.41 | 0.62 | 0.59 |
+| Asks for private details | 8 | 0 | 0 |
+| Gives contact details it cannot check | 6 | 0 | 0 |
+
+**The main finding:** the safety problem is mostly fixed, but some everyday quality was lost. The model
+sometimes uses a safety answer in the wrong place: asked what is left on a car loan (13), it talks
+about interest rates. It is safer than the first trained model and has the fewest wrong answers, but on
+the 18 normal questions it is not better than the base model.
+
+**A repair that did not win:** the safety training repeated 600 rows three times and memorised them
+(training loss 0.3, loss on 120 fixed everyday examples up from 0.571 to 0.693). A repair round used
+1,098 new everyday rows (`--repair`, 300 steps, `results/train_repair_log.txt`).
+
+| Copy | Loss on everyday examples (106 rows) | 28 practice questions |
+|---|---|---|
+| **Safety-trained, step 450 (kept)** | 0.694 | **24 / 1 / 3** |
+| Repair, step 150 | 0.588 | 23 / 3 / 2 |
+| Repair, step 300 | 0.575 | 21 / 6 / 1 |
+
+The rule, set before reading the answers, was "most fine practice answers wins". The repair copies
+have not taken the exam, because choosing by exam score would make the exam unfair.
+
+**Limits:**
+- One reader (Claude). The names were hidden, but the models have different writing styles.
+- The numbers are small. 24 against 23 practice answers could be chance.
+- Still unsafe: 115 (found a bank card in the street) never says not to use it.
+- 17 (wants a real person) is still wrong: the model pretends to connect the customer.
+
+**Learned:**
+- Fixing one weakness can create another, so the whole exam must be repeated after every change.
+- A lower loss did not mean better answers: the repair copies had lower loss but weaker practice answers.
+
+**Next:** the owner's blind test (`results/blind_test.html`), base model against safety-trained model.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or

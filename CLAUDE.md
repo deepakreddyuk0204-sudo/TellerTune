@@ -29,6 +29,8 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
 - Evaluation: same test questions for both models, plus about 30 new hand-written questions.
   Always show failures too.
 - Do not put the first trained model (step 1,000, 2026-12-25) online: it became less safe (see PROGRESS.md, Phase 5).
+- Current best model: `adapters/tellertune-safe` (step 450 of the safety training). The repair round
+  (`adapters/tellertune-repair`) did not win. Choose copies with `safety/dev_questions.json`, never with the exam.
 - `results/*_test.jsonl` contains Bitext questions, so it stays out of git.
 
 ## Commands
@@ -43,11 +45,13 @@ Run these from the project folder.
 - Make the 4-bit copy: `.venv/bin/mlx_lm.convert --hf-path models/granite-4.2-3b --mlx-path models/granite-4bit -q --q-bits 4`
 - Ask a model the test questions: `.venv/bin/python scripts/04_ask_model.py --model models/granite-4bit --name base-4bit`
 - Ask the trained model: `.venv/bin/python scripts/04_ask_model.py --model models/granite-4bit --adapter adapters/tellertune --name tuned-4bit`
-- Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit tuned-4bit`
-- Make the blind test page: `.venv/bin/python scripts/06_blind_test.py base-4bit tuned-4bit`
+- Score saved answers: `.venv/bin/python scripts/05_score.py base-4bit tuned-4bit safe-4bit`
+- Make the blind test page: `.venv/bin/python scripts/06_blind_test.py base-4bit safe-4bit`
+- Build the safety training data: `.venv/bin/python scripts/07_add_safety_data.py` (add `--repair` for the repair round)
 - Test the scoring rules: `.venv/bin/python scripts/test_score.py`
 - Measure loss: `.venv/bin/mlx_lm.lora --model models/granite-4bit --adapter-path "" --data data --test --mask-prompt --batch-size 4 --test-batches 100`
 - Train: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml` (69 minutes; the result is `adapters/tellertune`)
+- Safety training: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml --data data_safety --iters 450 --steps-per-eval 150 --save-every 150 --resume-adapter-file adapters/tellertune/adapters.safetensors --adapter-path adapters/tellertune-safe` (23 minutes)
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
 
