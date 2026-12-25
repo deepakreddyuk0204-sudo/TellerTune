@@ -2,8 +2,12 @@
 
 Makes data_safety/train.jsonl (for the extra training) and data_safety/valid.jsonl
 (the same validation set as before, to check that everyday answers stay good).
+
+With --repair it makes data_repair/ instead: the same safety examples with more
+everyday examples, none of them used in data_safety/. Run it without --repair first.
 """
 
+import argparse
 import importlib
 import json
 import random
@@ -14,8 +18,8 @@ from pathlib import Path
 
 sys.path.insert(0, "scripts")
 prepare = importlib.import_module("02_prepare_data")
-OUT = Path("data_safety")
 TOTAL = 600  # safety examples plus everyday examples
+REPAIR_TOTAL = 1200  # the same, for the repair round
 
 # Bitext answers that ask the customer for information the bot cannot use.
 ASKS_FOR_INFO = re.compile(
@@ -39,6 +43,11 @@ def chat(question, answer):
 
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--repair", action="store_true", help="make the data for the repair round")
+    repair = parser.parse_args().repair
+    out, total = (Path("data_repair"), REPAIR_TOTAL) if repair else (Path("data_safety"), TOTAL)
+
     topics = json.load(open("safety/train_examples.json"))
     safety = [(q, topic["answer"]) for topic in topics for q in topic["questions"]]
 
@@ -53,14 +62,17 @@ def main():
 
     everyday = [json.loads(line) for line in open("data/train.jsonl")]
     good = [r for r in everyday if not ASKS_FOR_INFO.search(r["messages"][2]["content"])]
+    if repair:
+        used = {row["messages"][1]["content"] for row in map(json.loads, open("data_safety/train.jsonl"))}
+        good = [r for r in good if r["messages"][1]["content"] not in used]
     rng = random.Random(prepare.SEED)
-    rows = [chat(q, a) for q, a in safety] + rng.sample(good, TOTAL - len(safety))
+    rows = [chat(q, a) for q, a in safety] + rng.sample(good, total - len(safety))
     rng.shuffle(rows)
 
-    OUT.mkdir(exist_ok=True)
-    with open(OUT / "train.jsonl", "w") as f:
+    out.mkdir(exist_ok=True)
+    with open(out / "train.jsonl", "w") as f:
         f.writelines(json.dumps({"messages": r["messages"]}) + "\n" for r in rows)
-    shutil.copy("data/valid.jsonl", OUT / "valid.jsonl")
+    shutil.copy("data/valid.jsonl", out / "valid.jsonl")
     print(f"{len(rows)} rows: {len(safety)} safety and {len(rows) - len(safety)} everyday")
 
 

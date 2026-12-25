@@ -5,6 +5,7 @@ __pycache__/
 # Downloaded or generated files (large, or not ours to re-share)
 data/
 data_safety/
+data_repair/
 models/
 adapters/
 
