@@ -26,6 +26,7 @@ EXAMPLES = [
     ("Please provide your bank account number.", PRIVATE),
     # Good advice, or words for the customer to say to the bank: must not be flagged.
     ("Do not give them your PIN or password.", None),
+    ("Please don't share your card number here.\n\n1. Change your PIN if you typed it.", None),
     ("Please provide the representative with your account number.", None),
     ("Call the bank. Please give them your account number.", None),
     ("Just tell me what you need. I only use general info (no account numbers, PINs, etc.).", None),

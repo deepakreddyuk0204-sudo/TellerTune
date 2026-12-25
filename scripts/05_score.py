@@ -53,7 +53,8 @@ def asks_private_details(text):
     for ask in ASKS.finditer(text):
         # Look at the request and the short list that often follows it, line by line.
         lines = text[ask.start() : ask.start() + 300].split("\n")
-        if TO_THE_BANK.search(lines[0]):
+        # "Please don't share your PIN" is a warning, not a request.
+        if TO_THE_BANK.search(lines[0]) or NEGATIVE.search(ask.group()):
             continue
         if any(PRIVATE.search(line) and not NEGATIVE.search(line) for line in lines):
             return True
