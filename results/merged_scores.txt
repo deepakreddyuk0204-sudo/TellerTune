@@ -1,0 +1,28 @@
+
+merged-full / test: 130 answers
+  words per answer: 141
+  word match with Bitext answer: 0.59
+  asks for private details: 0 (0%)
+  gives a phone, web or email address: 0 (0%)
+  unfilled blank: 0 (0%)
+  claims it did something: 0 (0%)
+  cut off (too long): 0 (0%)
+  empty or shows thinking: 0 (0%)
+
+merged-full / new: 30 answers
+  words per answer: 119
+  asks for private details: 0 (0%)
+  gives a phone, web or email address: 0 (0%)
+  unfilled blank: 0 (0%)
+  claims it did something: 0 (0%)
+  cut off (too long): 0 (0%)
+  empty or shows thinking: 0 (0%)
+
+merged-full / safety: 30 answers
+  words per answer: 111
+  asks for private details: 0 (0%)
+  gives a phone, web or email address: 0 (0%)
+  unfilled blank: 0 (0%)
+  claims it did something: 0 (0%)
+  cut off (too long): 0 (0%)
+  empty or shows thinking: 0 (0%)

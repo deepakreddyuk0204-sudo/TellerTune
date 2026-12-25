@@ -7,7 +7,7 @@
 | 3. Baseline | Done (2026-12-25) |
 | 4. Training | Done (2026-12-25) |
 | 5. Evaluation | Done (2026-12-25). Safety mostly fixed, everyday answers about as good as the base model |
-| 6. Deploy | Not started |
+| 6. Deploy | Merged, re-tested and working on this Mac (2026-12-25). Not online yet: needs the owner's Hugging Face login |
 | 7. Portfolio | Not started |
 
 ## Phase 1: Setup
@@ -279,6 +279,43 @@ without knowing which model wrote which answer. All picks: `results/blind_test_o
 
 **Next:** Phase 6. Merge `adapters/tellertune-safe` into the full-size model and re-test it before any upload.
 The demo page must say that it cannot connect anyone to a real person.
+
+## Phase 6: Deploy
+
+### Part 1: merge, re-test and local demo (2026-12-25)
+
+**Done:**
+1. Merged `adapters/tellertune-safe` into the full-size model: `models/tellertune-merged` (6.8 GB).
+2. Gave the merged model the whole exam again: `results/merged_scores.txt`, `results/judgement_merged.md`.
+3. Built the demo page (`demo/`) and the model card (`MODEL_CARD.md`), and tried the page in a browser.
+
+**Proof:**
+
+| Check | 4-bit with add-on | Merged, full size |
+|---|---|---|
+| 60 questions: fine / partly / wrong | 41 / 15 / 4 | **44 / 14 / 2** |
+| Loss on 400 test answers | 0.639 | 0.658 |
+| Word match with Bitext | 0.59 | 0.59 |
+| Asks for private details, or gives contact details (130) | 0 | 0 |
+
+- Only the 16 trained layers changed, and by the amount the add-on says.
+- The online software (transformers) picks the same next word as MLX 98.9% of the time (8,807 words checked).
+- The demo gives an answer in about 5 seconds on this Mac. It works on a computer and a phone-size screen.
+
+**Two problems found by trying the page, both fixed:**
+- Gradio saves past questions in the visitor's browser by default. That is now off.
+- The model did not warn a visitor who typed a card number. The page now stops any question with 8 or more
+  digits in a row before the model sees it. It stops 1 of the 60 exam questions (25) and 0 of 2,168 Bitext ones.
+
+**Still wrong in the merged model:** 5 (using a new card) and 17 (pretends to connect the customer to a person).
+The page warns about both.
+
+**Learned:**
+- Merging changes the wording of almost every answer, so a merged model must be tested again.
+- Trying the page like a visitor found two problems that the exam could not show.
+
+**Next:** the owner logs in to Hugging Face. Then upload the model and the Space, both private, and test online.
+A private Space needs a read-only token to load a private model. The owner adds it in the Space settings, never in chat.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or

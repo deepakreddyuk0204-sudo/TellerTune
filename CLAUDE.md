@@ -31,6 +31,8 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
 - Do not put the first trained model (step 1,000, 2026-12-25) online: it became less safe (see PROGRESS.md, Phase 5).
 - Current best model: `adapters/tellertune-safe` (step 450 of the safety training). The repair round
   (`adapters/tellertune-repair`) did not win. Choose copies with `safety/dev_questions.json`, never with the exam.
+- The demo uses `models/tellertune-merged` (the safety-trained add-on merged into the full-size model).
+  Online, the Space reads the model name from its `MODEL_ID` setting. Keep Gradio's `run_history` off.
 - `results/*_test.jsonl` contains Bitext questions, so it stays out of git.
 
 ## Commands
@@ -52,6 +54,10 @@ Run these from the project folder.
 - Measure loss: `.venv/bin/mlx_lm.lora --model models/granite-4bit --adapter-path "" --data data --test --mask-prompt --batch-size 4 --test-batches 100`
 - Train: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml` (69 minutes; the result is `adapters/tellertune`)
 - Safety training: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml --data data_safety --iters 450 --steps-per-eval 150 --save-every 150 --resume-adapter-file adapters/tellertune/adapters.safetensors --adapter-path adapters/tellertune-safe` (23 minutes)
+- Merge the training into the full-size model: `.venv/bin/mlx_lm.fuse --model models/granite-4.2-3b --adapter-path adapters/tellertune-safe --save-path models/tellertune-merged`
+  Then copy `tokenizer_config.json`, `special_tokens_map.json`, `vocab.json` and `merges.txt` from `models/granite-4.2-3b`, and `MODEL_CARD.md` as `README.md`.
+- Demo environment: `uv venv --python 3.12 .venv-demo`, then `uv pip install --python .venv-demo/bin/python -r demo/requirements.txt gradio==6.34.0 spaces==0.53.0`
+- Run the demo on this Mac: `.venv-demo/bin/python demo/app.py`, then open http://127.0.0.1:7860
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
 

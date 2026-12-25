@@ -1,5 +1,6 @@
 # Python
 .venv/
+.venv-demo/
 __pycache__/
 
 # Downloaded or generated files (large, or not ours to re-share)
