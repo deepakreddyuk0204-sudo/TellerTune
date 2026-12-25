@@ -1,0 +1,3 @@
+# Python packages for TellerTune (Python 3.12, Apple Silicon Mac)
+# More packages are added in the phase that needs them.
+mlx-lm[train]==0.32.2

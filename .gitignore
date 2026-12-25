@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+
+# Downloaded or generated files (large, or not ours to re-share)
+data/
+models/
+adapters/
+
+# Secrets
+.env
+*.token
+
+# macOS
+.DS_Store
