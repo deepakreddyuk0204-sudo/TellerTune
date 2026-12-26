@@ -5,7 +5,7 @@ about scams.
 
 **This is a portfolio project. It is not banking advice, and it is not connected to any bank.**
 
-**[Read all 60 test answers, including the mistakes](https://huggingface.co/spaces/Deepu0226/tellertune-examples)**
+**[Read all 60 test answers, including the mistakes](https://huggingface.co/spaces/Deepu0226/tellertune-examples)** · **[Get the trained model](https://huggingface.co/Deepu0226/tellertune-granite-4.2-3b)**
 
 ![The demo page. Asked how to move savings into a "safe account", the model says to stop, because it is a scam.](docs/demo.jpg)
 

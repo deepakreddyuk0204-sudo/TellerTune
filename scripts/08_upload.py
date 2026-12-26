@@ -1,8 +1,9 @@
-"""Upload the project to Hugging Face. Everything stays PRIVATE.
+"""Upload the project to Hugging Face. New pages start PRIVATE.
 
 Log in first:            .venv/bin/hf auth login
 See what would be sent:  .venv/bin/python scripts/08_upload.py --check
 Upload one part:         .venv/bin/python scripts/08_upload.py page    (or: model, demo)
+Change a public page:    .venv/bin/python scripts/08_upload.py page --public
 
 page  = the web page of saved answers
 model = the merged model (7.3 GB, so it takes a long time)
@@ -35,24 +36,25 @@ def upload(part):
     if part == "page":
         options = {"space_sdk": "static"}
     if part == "demo":
-        # The private model appears inside the demo as a read-only folder called /model.
+        # The model appears inside the demo as a read-only folder called /model.
         model = Volume(type="model", source=f"{user}/{NAMES['model']}", mount_path="/model", read_only=True)
         options = {
             "space_sdk": "gradio", "space_hardware": "zero-a10g", "space_volumes": [model],
             "space_variables": [{"key": "MODEL_ID", "value": "/model"}],
         }
     api.create_repo(repo_id, repo_type=repo_type, private=True, exist_ok=True, **options)
-    # Stop if the page is public, so nothing is shown to others by mistake.
-    assert api.repo_info(repo_id, repo_type=repo_type).private, f"{repo_id} is not private"
+    # Everyone sees a change to a public page at once, so it needs the extra word --public.
+    private = api.repo_info(repo_id, repo_type=repo_type).private
+    assert private or "--public" in sys.argv, f"{repo_id} is public. Add --public to change it."
     api.upload_folder(repo_id=repo_id, repo_type=repo_type, folder_path=FOLDERS[part], ignore_patterns=SKIP)
-    print(f"Uploaded {part} (private): {repo_id}")
+    print(f"Uploaded {part} ({'private' if private else 'public'}): {repo_id}")
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--check"]:
         for folder in FOLDERS.values():
             show_files(folder)
-    elif len(sys.argv) == 2 and sys.argv[1] in FOLDERS:
+    elif len(sys.argv) > 1 and sys.argv[1] in FOLDERS:
         upload(sys.argv[1])
     else:
         print(__doc__)

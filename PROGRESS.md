@@ -377,8 +377,23 @@ login the page answers "404".
 **Left to do:**
 1. ~~Finish the model upload to Hugging Face and check it.~~ Done: 2026-12-26.
 2. ~~Choose a licence for the code.~~ Done: Apache-2.0 (2026-12-25), the same as the Granite model. It is on the model page too.
-3. When the owner says "publish": make the GitHub repository, the page of saved answers and the model public.
-4. From 2027-01-24: put the live demo online, test it, and add its link to the README.
+3. ~~Publish.~~ Done: 2026-12-26, see Part 3.
+4. From 2027-01-24: put the live demo online (private first), test it, and add its link to the README.
+   The model is public now, so the demo no longer depends on reading a private model.
+
+### Part 3: published (2026-12-26)
+
+**Done:** the owner said "publish". The GitHub repository, the page of saved answers and the model are public.
+
+**Proof:**
+- Before: a search of all files and all 20 commits found no email address of the owner, password, token or path from this Mac.
+- After, without any login: the project can be cloned, all three pages open, every link in the README and the model page works,
+  the model's tokenizer and settings load, and the big model file can be downloaded (only its first bytes were tested).
+- The page of saved answers was opened in a browser from its public address, with no errors.
+
+**Learned:**
+- Check the whole history before publishing, because old commits become public too.
+- Test public pages without a login; the owner's login can hide a problem.
 
 ## Open points
 - The Mac was using about 9 GB of swap (disk used as slow memory) before training. Restart it or

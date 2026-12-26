@@ -10,7 +10,8 @@ MacBook Pro M4 Pro, 24 GB unified memory, macOS. Training runs locally with MLX.
 
 ## Rules
 - Keep the code small and simple. Test each phase before the next.
-- Keep GitHub and the Hugging Face Space private until the owner says "publish".
+- Public since 2026-12-26, when the owner said "publish": the GitHub repository, the page of saved answers and the model.
+  Every `git push` is now public at once. Keep the live demo private until the owner says to publish it too.
 - Ask before spending money or deleting anything outside this folder.
 - Never ask for passwords or tokens in chat. Give the login command; the owner runs it.
 - Never invent results. If something fails, show the error.
@@ -61,7 +62,8 @@ Run these from the project folder.
 - Run the demo on this Mac: `.venv-demo/bin/python demo/app.py`, then open http://127.0.0.1:7860
 - Log in to Hugging Face (the owner approves it in the browser): `.venv/bin/hf auth login`
 - Make the page of saved answers: `.venv/bin/python scripts/09_make_page.py` (edit `page/template.html`, never `page/index.html`)
-- Upload one part, always private: `.venv/bin/python scripts/08_upload.py page` (or `model`, `demo`; `--check` only lists the files)
+- Upload one part: `.venv/bin/python scripts/08_upload.py page` (or `model`, `demo`; `--check` only lists the files).
+  New pages start private. To change a page that is already public, add `--public`.
 - GitHub tool (only in this folder): `.tools/gh`. Send new commits to GitHub: `git push`
 
 Run only one model at a time: two at once can fill the 24 GB of memory.
