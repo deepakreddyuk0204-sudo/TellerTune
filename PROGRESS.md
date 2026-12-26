@@ -335,7 +335,10 @@ marks, straight from `results/`. The page is a free static Space, `tellertune-ex
 - Checked in a browser: filters, phone and computer size, light and dark, no errors.
 - The page shows the failures, says who gave the marks, and says it is not banking advice.
 
-**Model upload:** started on 2026-12-25. At 0.6 to 0.8 MB per second it can take up to 2.5 hours or more.
+**Model upload:** finished on 2026-12-26. The page `tellertune-granite-4.2-3b` is private.
+- All 13 files, including `LICENSE` and the newest model page, have the same checksum online and on this Mac.
+- Without the owner's login, the page answers "401".
+- The upload command then tried to make the demo Space and stopped with the same 402 error, as expected.
 
 **Next:** Phase 7, the README and a private GitHub repository. The live demo follows from 2027-01-24.
 
@@ -372,8 +375,8 @@ login the page answers "404".
 - Commits carry your email address, so set a private one before the first push.
 
 **Left to do:**
-1. Finish the model upload to Hugging Face and check it.
-2. ~~Choose a licence for the code.~~ Done: Apache-2.0 (2026-12-25), the same as the Granite model. Add `LICENSE` to the model page too.
+1. ~~Finish the model upload to Hugging Face and check it.~~ Done: 2026-12-26.
+2. ~~Choose a licence for the code.~~ Done: Apache-2.0 (2026-12-25), the same as the Granite model. It is on the model page too.
 3. When the owner says "publish": make the GitHub repository, the page of saved answers and the model public.
 4. From 2027-01-24: put the live demo online, test it, and add its link to the README.
 

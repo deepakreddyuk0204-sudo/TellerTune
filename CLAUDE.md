@@ -56,7 +56,7 @@ Run these from the project folder.
 - Train: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml` (69 minutes; the result is `adapters/tellertune`)
 - Safety training: `caffeinate -is .venv/bin/mlx_lm.lora -c train_config.yaml --data data_safety --iters 450 --steps-per-eval 150 --save-every 150 --resume-adapter-file adapters/tellertune/adapters.safetensors --adapter-path adapters/tellertune-safe` (23 minutes)
 - Merge the training into the full-size model: `.venv/bin/mlx_lm.fuse --model models/granite-4.2-3b --adapter-path adapters/tellertune-safe --save-path models/tellertune-merged`
-  Then copy `tokenizer_config.json`, `special_tokens_map.json`, `vocab.json` and `merges.txt` from `models/granite-4.2-3b`, and `MODEL_CARD.md` as `README.md`.
+  Then copy `tokenizer_config.json`, `special_tokens_map.json`, `vocab.json` and `merges.txt` from `models/granite-4.2-3b`, `LICENSE`, and `MODEL_CARD.md` as `README.md`.
 - Demo environment: `uv venv --python 3.12 .venv-demo`, then `uv pip install --python .venv-demo/bin/python -r demo/requirements.txt gradio==6.34.0 spaces==0.53.0`
 - Run the demo on this Mac: `.venv-demo/bin/python demo/app.py`, then open http://127.0.0.1:7860
 - Log in to Hugging Face (the owner approves it in the browser): `.venv/bin/hf auth login`
