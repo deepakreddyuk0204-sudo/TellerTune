@@ -380,6 +380,7 @@ login the page answers "404".
 3. ~~Publish.~~ Done: 2026-12-26, see Part 3.
 4. From 2027-01-24: put the live demo online (private first), test it, and add its link to the README.
    The model is public now, so the demo no longer depends on reading a private model.
+   Checked again on 2026-12-26: Hugging Face has no free way to host it before then. A reminder is set for 2027-01-25.
 
 ### Part 3: published (2026-12-26)
 
